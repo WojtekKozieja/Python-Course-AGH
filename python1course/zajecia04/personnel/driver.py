@@ -2,8 +2,8 @@ from .employee import Employee
 
 class Driver(Employee):
     # tutaj zaimplementuj klasę Driver
-    def __init__(self, first_name, last_name, employee_id, salary, license_number, qualifications):
-        super().__init__(first_name, last_name, employee_id, salary)
+    def __init__(self, first_name, last_name,  salary, license_number, qualifications):
+        super().__init__(first_name, last_name, salary) #employee_id,
         self.license_number = license_number
         self.qualifications = qualifications
 
@@ -23,14 +23,15 @@ class Driver(Employee):
 
 # Uruchomienie tego kodu: python -m python1course.zajecia04.personnel.driver
 if __name__ == "__main__":
-    driver1 = Driver("Jane", "Smith", 1, 12000.00, "LIC1001", ["BLS"])
+    driver1 = Driver("Jane", "Smith", 12000.00, "LIC1001", ["BLS"])
     print(driver1.display_info())
+    
 
 # moje wywolywanie
     print("\n----------------------------------------\n")
-    driver2 = Driver("Marek", "Psikuta", 1, 7635.32, "abc-123", ["qual1", "qual2", "qual3"])
+    driver3 = Driver("Marek", "Psikuta", 7635.32, "abc-123", ["qual1", "qual2", "qual3"])
 
     print(driver1.display_info())
     print(driver1)
     print(repr(driver1))
-    driver2 = Driver("Anna", "Brown", 126, 11500.0, "DL12346", ["ALS", "PHTLS"])
+    driver2 = Driver("Anna", "Brown", 11500.0, "DL12346", ["ALS", "PHTLS"])
