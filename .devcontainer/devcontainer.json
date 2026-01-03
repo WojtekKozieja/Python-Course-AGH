@@ -10,7 +10,8 @@
     "customizations": {
         "vscode": {
             "settings": {
-                "terminal.integrated.defaultProfile.linux": "bash"
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "python.defaultInterpreterPath": "/opt/conda/envs/python1course-env/bin/python"
             },
             "extensions": [
                 "ms-python.python",

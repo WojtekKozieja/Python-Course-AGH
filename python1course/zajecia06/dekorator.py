@@ -16,7 +16,6 @@ def czas(funkcja):
 def funkcja():
     time.sleep(3)
 
-
 class Klasa():
     def __init__(self):
         pass

@@ -1,6 +1,6 @@
-from  python1course.zaj05.fibonacci import *
-from  python1course.zaj05.generator import *
-from  python1course.zaj05.file_lock import *
+from  python1course.zajecia05.fibonacci import *
+from  python1course.zajecia05.generator import *
+from  python1course.zajecia05.file_lock import *
 
 from pathlib import Path
 import time
