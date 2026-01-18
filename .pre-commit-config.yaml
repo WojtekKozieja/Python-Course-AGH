@@ -1,0 +1,57 @@
+# Wersja konfiguracji pre-commit
+repos:
+  # Hooki ogólne (usuwanie białych znaków, sprawdzanie YAML, etc.)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace      # Usuwa białe znaki na końcu linii
+      - id: end-of-file-fixer        # Dodaje pustą linię na końcu pliku
+      - id: check-yaml               # Sprawdza składnię YAML
+      - id: check-json               # Sprawdza składnię JSON
+      - id: check-toml               # Sprawdza składnię TOML
+      - id: check-added-large-files  # Ostrzega o dużych plikach
+      - id: check-merge-conflict     # Sprawdza konflikty merge
+      - id: check-case-conflict      # Sprawdza konflikty nazw plików
+      - id: debug-statements         # Znajduje debugger, pdb, etc.
+      - id: mixed-line-ending        # Sprawdza mieszane końce linii
+
+  # Ruff - linting i formatowanie
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.1.8
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+      - id: ruff-format
+
+  # (Opcjonalnie) Black - jeśli nie używasz ruff format
+  # - repo: https://github.com/psf/black
+  #   rev: 24.1.0
+  #   hooks:
+  #     - id: black
+  #       language_version: python3.11
+
+  # (Opcjonalnie) isort - jeśli nie używasz ruff do sortowania importów
+  # - repo: https://github.com/pycqa/isort
+  #   rev: 5.13.2
+  #   hooks:
+  #     - id: isort
+  #       args: [--profile=black]
+
+# mypy - analiza typów statycznych
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.8.0
+    hooks:
+      - id: mypy
+        args: [--explicit-package-bases]
+        additional_dependencies: [pytest]
+
+# pytest - uruchamianie testów
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: python3 -m pytest
+        language: system
+        pass_filenames: false
+        always_run: true
+        args: [--tb=short]

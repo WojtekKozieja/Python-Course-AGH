@@ -1,5 +1,12 @@
-
 def DniTygodnia():
-    lista = ["poniedzialek", "wtorek", "sroda", "czwartek", "piatek", "sobota", "niedziela"]
+    lista = [
+        "poniedzialek",
+        "wtorek",
+        "sroda",
+        "czwartek",
+        "piatek",
+        "sobota",
+        "niedziela",
+    ]
     for i in lista:
-        yield i
+        yield from i

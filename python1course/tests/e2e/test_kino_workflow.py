@@ -1,8 +1,9 @@
-from python1course.zajecia06.kino import *
 import pytest
 
+from python1course.zajecia06.kino import *
+
+
 def test_full_reservation_workflow(cinema_hall):
-    
     cinema_hall.rezerwacja("A1", "Julia", "Wrona")
 
     with pytest.raises(SitReservetedError):
@@ -12,4 +13,3 @@ def test_full_reservation_workflow(cinema_hall):
     cinema_hall.rezerwacja("A1", "Wacek", "Czech")
 
     assert cinema_hall.zarezerwowane["A1"] == "Wacek Czech"
-
