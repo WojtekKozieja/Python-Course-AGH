@@ -1,6 +1,5 @@
 from .fibonacci import FibonacciIterator
-from .generator import DniTygodnia
 from .file_lock import FileLock
+from .generator import DniTygodnia
 
-__all__=["FibonacciIterator", "DniTygodnia", "FileLock"]
-
+__all__ = ["DniTygodnia", "FibonacciIterator", "FileLock"]

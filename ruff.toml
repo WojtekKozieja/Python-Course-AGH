@@ -1,0 +1,46 @@
+# ruff.toml - przykładowa konfiguracja
+
+# Długość linii (domyślnie 88, zgodnie z black)
+line-length = 88
+
+# Konfiguracja lintera
+[lint]
+# Wyłączone reguły (jeśli potrzebne)
+ignore = [
+    "F403",  # star imports - używane celowo w tym projekcie
+    "F405",  # może być niezdefiniowane przez star imports - akceptowalne w tym kontekście
+]
+
+# Wybrane reguły do sprawdzania
+# Uwaga: E, F, W są domyślnie włączone, ale można je jawnie wymienić dla przejrzystości
+select = [
+    "E",     # pycodestyle errors - podstawowe błędy stylu
+    "W",     # pycodestyle warnings - ostrzeżenia stylistyczne
+    "F",     # pyflakes - nieużywane importy, zmienne, etc.
+    "I",     # isort - sortowanie i grupowanie importów
+    "B",     # flake8-bugbear - wykrywanie typowych błędów
+    "C4",    # flake8-comprehensions - optymalizacja list/dict comprehensions
+    "UP",    # pyupgrade - modernizacja kodu do nowszych wersji Pythona
+    "ARG",   # flake8-unused-arguments - nieużywane argumenty funkcji
+    "SIM",   # flake8-simplify - upraszczanie kodu
+    "TCH",   # flake8-type-checking - optymalizacja importów typów
+    "PTH",   # flake8-use-pathlib - zachęca do używania pathlib zamiast os.path
+    "RUF",   # ruff-specific rules - dodatkowe reguły specyficzne dla ruff
+]
+
+# Konfiguracja sortowania importów (isort)
+[lint.isort]
+# Znane biblioteki pierwszej strony (dla grupowania importów)
+known-first-party = ["python1course"]
+
+# Konfiguracja type-checking (TCH)
+# Reguła TCH sugeruje przeniesienie importów typów do bloku TYPE_CHECKING
+# jeśli są używane tylko w adnotacjach typów
+[lint.flake8-type-checking]
+# Klasy bazowe które są oceniane w runtime (ich importy nie powinny być w TYPE_CHECKING)
+# Przykład: jeśli używasz abc.ABC jako klasy bazowej, dodaj tutaj
+runtime-evaluated-base-classes = ["abc.ABC"]
+
+# Dekoratory które są oceniane w runtime
+# Przykład: jeśli używasz własnych dekoratorów które muszą być dostępne w runtime
+runtime-evaluated-decorators = []

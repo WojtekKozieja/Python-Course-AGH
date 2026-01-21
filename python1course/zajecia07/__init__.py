@@ -1,3 +1,3 @@
 from .cinema import *
 
-__all__=["cinema"]
+__all__ = ["cinema"]

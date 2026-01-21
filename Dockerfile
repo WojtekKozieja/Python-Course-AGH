@@ -2,6 +2,9 @@ FROM condaforge/miniforge3:latest
 
 WORKDIR /app
 
+# Zainstaluj make (nie ma go w miniforge3)
+RUN apt-get update && apt-get install -y make && rm -rf /var/lib/apt/lists/*
+
 # Kopiuj pliki konfiguracyjne środowiska
 COPY conda-lock-dev.yml .
 

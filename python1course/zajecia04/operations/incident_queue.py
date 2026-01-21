@@ -1,5 +1,6 @@
 from .incident import Incident
 
+
 class IncidentQueue:
     def __init__(self):
         self.__queue = []
@@ -30,14 +31,19 @@ class IncidentQueue:
 
     def __str__(self):
         if len(self):
-            return "\n".join([f"{' ' * (4 * idx)}{incident}" for idx, incident in enumerate(self.__queue)])
+            return "\n".join(
+                [
+                    f"{' ' * (4 * idx)}{incident}"
+                    for idx, incident in enumerate(self.__queue)
+                ]
+            )
         else:
             return "Empty queue"
 
     def __add__(self, other):
         if isinstance(other, Incident):
             new__queue = IncidentQueue()
-            new__queue.__queue = self.__queue[:] 
+            new__queue.__queue = self.__queue[:]
             new__queue += other
             return new__queue
         else:
@@ -76,42 +82,51 @@ class IncidentQueue:
     def __len__(self):
         return len(self.__queue)
 
+
 if __name__ == "__main__":
     queue = IncidentQueue()
-    incident1 = Incident(1, "Power outage in sector 4")
-    incident2 = Incident(2, "Fire alarm in building 21")
-    incident4 = Incident(4, "Fire alarm in building 129")
+    incident1 = Incident(
+        1, "Power outage in sector 4", "low", "Waldus", "+48 123 456 789", "Warszawa"
+    )
+    incident2 = Incident(
+        2, "Fire alarm in building 21", "low", "Kacper", "+48 987 654 321", "Krakow"
+    )
+    incident4 = Incident(
+        4, "Fire alarm in building 129", "low", "Ferdek", "+48 123 123 789", "Sopot"
+    )
 
-    print(f"---------- wyświetlanie za pomocą __str__ ----------")
+    print("---------- wyświetlanie za pomocą __str__ ----------")
     print(queue)
 
-    print(f"---------- dodanie za pomocą __iadd__ ----------")
+    print("---------- dodanie za pomocą __iadd__ ----------")
     queue += incident1
     queue += incident2
     print(queue)
-    print(f"---------- dodanie za pomocą __add__ ----------")
+    print("---------- dodanie za pomocą __add__ ----------")
     queue = queue + incident4
     print(queue)
 
-    print(f"---------- dostęp za pomocą __getitem__ ----------")
+    print("---------- dostęp za pomocą __getitem__ ----------")
     print(queue[0])
-    print(f"---------- sprawdzenie za pomocą __contains__ ----------")
+    print("---------- sprawdzenie za pomocą __contains__ ----------")
     print(incident1 in queue)
 
-    print(f"---------- iteracja za pomocą __iter__ i __next__ ----------")
+    print("---------- iteracja za pomocą __iter__ i __next__ ----------")
     for incident in queue:
         print(incident)
 
-    print(f"---------- dodawanie prawostronne za pomocą __radd__ ----------")
-    new_incident = Incident(3, "Test incident")
+    print("---------- dodawanie prawostronne za pomocą __radd__ ----------")
+    new_incident = Incident(
+        3, "Test incident", "low", "Waldus", "+48 123 456 789", (1, 6)
+    )
     queue = new_incident + queue
 
-    print(f"---------- test za pomocą __bool__ ----------")
+    print("---------- test za pomocą __bool__ ----------")
     if queue:
         print("Queue is not empty.")
 
-    print(f"---------- długość kolejki za pomocą __len__ ----------")
+    print("---------- długość kolejki za pomocą __len__ ----------")
     print(len(queue))
 
-    print(f"---------- wyszukiwanie za pomocą __call__ ----------")
+    print("---------- wyszukiwanie za pomocą __call__ ----------")
     print(queue(1))
