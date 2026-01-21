@@ -1,5 +1,9 @@
 from datetime import datetime
 from time import sleep
+from python1course.zajecia07.utils.logging import get_logger
+
+logger = get_logger(__name__)
+
 class Incident:
     __slots__ = ['id', 'datetime', 'description', 'priority', 'reporter_name', 'phone_number', 'location', 'incident_status']
     __max_id = 0
@@ -23,17 +27,21 @@ class Incident:
     @classmethod
     def get_next_id(cls):
         Incident.__max_id += 1
+        logger.info("sukces")
         return Incident.__max_id
         
     @classmethod
     def reset_id_counter(cls):
         Incident.__max_id = 0
+        logger.info("sukces")
 
     @staticmethod
     def validate_priority(priority):
         if(priority == "low" or priority == "medium" or priority == "high" or priority == "critical"):
+            logger.info("sukces")
             return 1
         else:
+            logger.error("wrong validate")
             print("ERROR: validate priority")
             return 0
         
@@ -44,6 +52,7 @@ class Incident:
 
     def update_status(self, new_status):
         self.incident_status = new_status
+        logger.info("sukces")
         
 
     def __str__(self):
@@ -54,7 +63,7 @@ class Incident:
 if(__name__=="__main__"):
     incident = Incident(
     "Fire in building",
-    priority="critica",
+    priority="critical",
     reporter_name="John Doe",
     phone_number="123456789",
     location=(25,23)
