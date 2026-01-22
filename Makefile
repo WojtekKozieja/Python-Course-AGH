@@ -18,6 +18,9 @@ help:
 	@echo "  make test             - Uruchom testy"
 	@echo "  make clean            - Usuń pliki tymczasowe"
 	@echo "  make recreate-env     - Usuń i odtwórz środowisko"
+	@echo "  make build            - Zbuduj pakiet (dist/)"
+	@echo "  make install-editable - Zainstaluj pakiet w trybie edytowalnym"
+	@echo "  make pre-release      - Pełny proces przed publikacją"
 
 # Generowanie lock files
 .PHONY: lock-file
@@ -75,3 +78,18 @@ remove-env:
 .PHONY: recreate-env
 recreate-env: remove-env lock-file env
 	@echo "Środowisko zostało odtworzone!"
+
+# Budowanie pakietu
+.PHONY: build
+build:
+	$(PYTHON) -m build
+
+# Instalacja pakietu w trybie edytowalnym
+.PHONY: install-editable
+install-editable:
+	pip install -e .
+
+# Pełny proces przed publikacją
+.PHONY: pre-release
+pre-release: lint format test build
+	@echo "Gotowe do publikacji!"
