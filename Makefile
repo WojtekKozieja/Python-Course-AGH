@@ -56,8 +56,8 @@ format:
 # Testy
 .PHONY: test
 test:
-	python3 -m pytest tests/
-#	$(PYTEST) tests/
+	$(PYTEST) tests/
+
 # Czyszczenie
 .PHONY: clean
 clean:
