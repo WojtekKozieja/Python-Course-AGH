@@ -15,7 +15,7 @@
 version: 1
 metadata:
   content_hash:
-    linux-64: 59af34f3ec8f032b078ab81b48a56361687ca3310e047fa69cf1878ec7ba4356
+    linux-64: 1a7f554439f4ffea06fea5e5b0be81551170d689f371625cc2ae23be8d094474
   channels:
   - url: conda-forge
     used_env_vars: []
@@ -2500,3 +2500,25 @@ package:
     sha256: 68f0206ca6e98fea941e5717cec780ed2873ffabc0e1ed34428c061e2c6268c7
   category: main
   optional: false
+- name: build
+  version: 1.4.0
+  manager: pip
+  platform: linux-64
+  dependencies:
+    packaging: '>=24.0'
+    pyproject-hooks: '*'
+  url: https://files.pythonhosted.org/packages/c5/0d/84a4380f930db0010168e0aa7b7a8fed9ba1835a8fbb1472bc6d0201d529/build-1.4.0-py3-none-any.whl
+  hash:
+    sha256: 6a07c1b8eb6f2b311b96fcbdbce5dab5fe637ffda0fd83c9cac622e927501596
+  category: dev
+  optional: true
+- name: pyproject-hooks
+  version: 1.2.0
+  manager: pip
+  platform: linux-64
+  dependencies: {}
+  url: https://files.pythonhosted.org/packages/bd/24/12818598c362d7f300f18e74db45963dbcb85150324092410c8b49405e42/pyproject_hooks-1.2.0-py3-none-any.whl
+  hash:
+    sha256: 9e5c6bfa8dcc30091c74b0cf803c81fdd29d94f01992a7707bc97babb1141913
+  category: dev
+  optional: true
