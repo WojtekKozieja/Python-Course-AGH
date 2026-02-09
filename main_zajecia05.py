@@ -6,8 +6,15 @@ from python1course.zajecia05.generator import *
 
 
 def run_application():
-    interowanie25 = FibonacciIterator(25)
-    interowanie25.iterator()
+    try:
+        interowanie10 = FibonacciIterator(10)
+        i = 0
+        while i < 10:
+            print(next(interowanie10))
+            i += 1
+        # print(next(interowanie10)) # do testowania wyjatku
+    except StopIteration:
+        print("ERROR: koniec iteratora")
 
     # dnitygodnia = DniTygodnia()
 

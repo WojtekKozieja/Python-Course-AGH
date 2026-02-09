@@ -1,20 +1,25 @@
 class FibonacciIterator:
     def __init__(self, max_elements):
         self.max_elements = max_elements
+        self.a = 0
+        self.b = 1
+        self.iteracja = 0
 
-    def create_fibonnaci(self):
-        a = 0
-        b = 1
-        lista = [0, 1]
-        for _i in range(self.max_elements - 2):
-            temp = b
-            b += a
-            a = temp
-            lista.append(b)
-        return lista
+    def __iter__(self):
+        return self
 
-    def iterator(self):
-        lista = self.create_fibonnaci()
-        it = iter(lista)
-        for _i in range(self.max_elements):
-            print(next(it))
+    def __next__(self):
+        if self.max_elements <= self.iteracja:
+            raise StopIteration
+
+        if self.iteracja == 0:
+            self.iteracja += 1
+            return 0
+        elif self.iteracja == 1:
+            self.iteracja += 1
+            return 1
+        self.iteracja += 1
+        temp = self.b
+        self.b += self.a
+        self.a = temp
+        return self.b
