@@ -7,8 +7,8 @@ try:
 
     kino = Kino(slownik)
     kino.rezerwacja("A1", "Wojtek", "Kozieja")
-    kino.rezerwacja("A2", "Wojtek", "Kozieja2")
-    kino.anulowanie("A2", "Wojtek", "Kozieja2")
+    kino.rezerwacja("A2", "Wojtek", "Malysz")
+    kino.anulowanie("A2", "Wojtek", "Malysz")
 
     # sprawdzanie wyjatkow
     # kino.rezerwacja("A2", "Wojtek", "Kozieja")
@@ -32,6 +32,7 @@ except LackOfSit as e:
 except CancelingError:
     print("ERROR: miejsce nie jest zarezerwowane lub zle imie/nazwisko")
 
+print("\n\ndekorator(mierzenie czasu)")
 funkcja()
 funkcja(unit="microseconds")
 

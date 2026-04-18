@@ -12,17 +12,21 @@ class Driver(Employee):
         qualifications_joined = ", ".join(self.qualifications)
         return (
             f"Driver ID: {self.employee_id}, Name: {self.first_name} {self.last_name}, "
-            f"Salary: {self.salary}, License Number: {self.license_number}, \
-                Qualifications: {qualifications_joined}"
+            f"Salary: {self.salary}, License Number: {self.license_number}, "
+            f"Qualifications: {qualifications_joined}"
         )
 
     def __str__(self):
-        return f"Driver({self.first_name} {self.last_name}, ID: {self.employee_id}, \
-            License: {self.license_number})"
+        return (
+            f"Driver({self.first_name} {self.last_name}, ID: {self.employee_id}, "
+            f"License: {self.license_number})"
+        )
 
     def __repr__(self):
-        return f"Driver('{self.first_name}', '{self.last_name}', {self.employee_id}, \
-            {self.salary}, '{self.license_number}', {self.qualifications})"
+        return (
+            f"Driver('{self.first_name}', '{self.last_name}', {self.employee_id}, "
+            f"{self.salary}, '{self.license_number}', {self.qualifications})"
+        )
 
 
 # Uruchomienie tego kodu: python -m python1course.zajecia04.personnel.driver
