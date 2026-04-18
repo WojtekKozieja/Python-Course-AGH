@@ -47,6 +47,9 @@ jobs:
       - name: Run format check
         run: ruff format --check .
 
+      - name: Create logs directory
+        run: mkdir -p logs
+
       - name: Run tests
         run: pytest tests/ -v
 
