@@ -41,7 +41,7 @@ def run_application():
 
     # Daj kierowcy podwyżkę za super zasługi
     print(f"Przed podwyżką: {driver1.display_info()}")
-    driver1.update_salary(5000.12)
+    driver1.update_salary(15000.12)
     print(f"Po podwyżce: {driver1.display_info()}")
 
 

@@ -79,10 +79,12 @@ class Incident:
         logger.info("sukces")
 
     def __str__(self):
-        return f"ID: {self.id}, datetime: {self.datetime}, description: \
-            {self.description}, priority: {self.priority}, \
-            reporter_name: {self.reporter_name}, phone_number: {self.phone_number}, \
-            incident: {self.incident_status}"
+        return (
+            f"ID: {self.id}, datetime: {self.datetime}, description: "
+            f"{self.description}, priority: {self.priority}, "
+            f"reporter_name: {self.reporter_name}, phone_number: {self.phone_number}, "
+            f"incident: {self.incident_status}"
+        )
 
 
 if __name__ == "__main__":
