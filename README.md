@@ -53,7 +53,7 @@ Logi plikowe zapisywane są w folderze `logs/` z datą w nazwie pliku.
 
 ## Skrypty demonstracyjne
 
-W głównym folderze znajdują się skrypty pokazujące działanie kodu z każdych zajęć:
+W głównym folderze znajdują się skrypty pokazujące działanie kodu:
 
 ```bash
 python main_zajecia04.py   # tworzy karetki, kolejkę zgłoszeń, symuluje podwyżkę kierowcy
