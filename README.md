@@ -2,7 +2,7 @@
 
 [Release](https://github.com/eo-agh/python1-2526-WojtekKozieja/actions/workflows/release.yml)
 
-Kod z zajęć kursu **Python 1** na AGH.
+Kod z zajęć kursu **Python** na AGH.
 
 ## Struktura projektu
 ```
